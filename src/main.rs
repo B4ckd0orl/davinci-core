@@ -10,6 +10,9 @@ mod sys;
 mod ampr_index;
 mod cache;
 mod config;
+mod fsutil;
+mod sha256;
+mod update;
 mod launch;
 mod register;
 mod scan;
@@ -333,6 +336,24 @@ fn prepare_ampr() {
     }
 }
 
+/// What a scan pass produced, for the backoff: every listed game as `title|status|error` (sorted,
+/// so the order the scan found them in does not matter) plus the counts a pass can change.
+/// Two equal signatures mean nothing observable happened in that pass.
+fn scan_signature(state: &State) -> String {
+    let mut games: Vec<String> = state
+        .games
+        .lock()
+        .unwrap()
+        .iter()
+        .map(|g| format!("{}|{}|{}", g.src.title_id, g.status, g.error.as_deref().unwrap_or("")))
+        .collect();
+    games.sort();
+    let errors = state.installed_errors.lock().unwrap().len();
+    let cache_total = *state.cache_total.lock().unwrap();
+    let images = state.image_files.lock().unwrap().len();
+    format!("{}#{errors}#{cache_total}#{images}", games.join(","))
+}
+
 fn main() {
     // panic=abort: record the panic in davinci-core.log before the payload dies.
     std::panic::set_hook(Box::new(|info| sys::log_line(&format!("PANIC: {info}"))));
@@ -346,6 +367,10 @@ fn main() {
     install_bundled_ampr();prepare_ampr();
     toast(&s, "DAVVINCI CORE started");
     let state=Arc::new(State::new(s.clone()));
+    // Leftovers of an install interrupted by a reboot: sweep before the first scan so the titles
+    // it blocked can be installed again (installer::sweep_staging).
+    let swept=installer::sweep_staging();
+    if !swept.is_empty(){log!("installer: cleared abandoned staging for {}",swept.join(", "));}
     #[cfg(feature="unified-stack")]
     stack::Stack::start(state.clone());
     let web_state=state.clone();
@@ -355,12 +380,17 @@ fn main() {
     #[cfg(feature="unified-stack")]
     let mut restore_errors: HashMap<String,String> = HashMap::new();
     let (mut registered, mut failed) = (HashSet::new(), HashMap::new());
+    // R6: an unchanged library is polled slower (x2 per unchanged pass, capped at 60 s), so an
+    // idle console stops burning a full scan every few seconds. Any wake, any signature change
+    // and every return through the paused branch reset it to the configured interval.
+    let (mut signature, mut unchanged) = (String::new(), 0u32);
     loop {
         // A game runs: nothing that could touch its app0 or /system_ex mount. Rescan, rebuild
         // and purge requests stay queued (forced / purge) for after it exits.
         // ponytail: polls every 2 s instead of a wake from the watcher.
         if state.paused() {
             state.busy.store(false, Ordering::SeqCst);
+            unchanged = 0;
             std::thread::sleep(Duration::from_secs(2));
             continue;
         }
@@ -464,6 +494,17 @@ fn main() {
         check_space(&state, &s);
         state.busy.store(false, Ordering::SeqCst);
         drop(work);
-        state.wait(Duration::from_secs(s.scan_interval_secs));
+        // Signature of this pass: unchanged three times in a row and the wait doubles, up to 60 s.
+        let pass = scan_signature(&state);
+        if pass == signature {
+            unchanged = unchanged.saturating_add(1);
+        } else {
+            (signature, unchanged) = (pass, 0);
+        }
+        let base = s.scan_interval_secs.max(1);
+        let interval = if unchanged >= 3 { base.saturating_mul(2).min(60) } else { base };
+        if state.wait(Duration::from_secs(interval)) {
+            unchanged = 0;
+        }
     }
 }

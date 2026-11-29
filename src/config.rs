@@ -286,15 +286,15 @@ pub fn load() -> Settings {
     }
 }
 
-/// Writes the config atomically (tmp + rename).
+/// Writes the config atomically (tmp + fsync + rename): a power cut can no longer leave a
+/// renamed-but-empty file, which load() would read as an unparsable config and silently replace
+/// with the defaults.
 pub fn save(s: &Settings) -> std::io::Result<()> {
     let path = std::path::Path::new(CONFIG_PATH);
     if let Some(dir) = path.parent() {
         std::fs::create_dir_all(dir)?;
     }
-    let tmp = format!("{CONFIG_PATH}.tmp");
-    std::fs::write(&tmp, render(s))?;
-    std::fs::rename(&tmp, path)
+    crate::fsutil::write_durable(path, render(s).as_bytes())
 }
 
 pub fn to_json(s: &Settings) -> Value {

@@ -426,7 +426,18 @@
     "Engine": "Engine",
     "Health": "Health",
     "Components": "Components",
-    "HTTP port": "HTTP port"
+    "HTTP port": "HTTP port",
+    "Install on console": "Install on console",
+    "Choose the ELF you downloaded. It is verified before it replaces the running copy.": "Choose the ELF you downloaded. It is verified before it replaces the running copy.",
+    "Verifying the selected file…": "Verifying the selected file…",
+    "Uploading to the console…": "Uploading to the console…",
+    "Update saved. It starts on the next launch.": "Update saved. It starts on the next launch.",
+    "The file does not match the published SHA-256. Nothing was installed.": "The file does not match the published SHA-256. Nothing was installed.",
+    "The selected file is not the published ELF.": "The selected file is not the published ELF.",
+    "The selected file could not be read.": "The selected file could not be read.",
+    "Close the running game before updating.": "Close the running game before updating.",
+    "The file is too large to upload.": "The file is too large to upload.",
+    "The upload could not be completed. Check the connection and try again.": "The upload could not be completed. Check the connection and try again."
   },
   "fr": {
     "Your games. One workspace.": "Vos jeux. Un seul espace.",
@@ -855,7 +866,18 @@
     "Engine": "Moteur",
     "Health": "État",
     "Components": "Composants",
-    "HTTP port": "Port HTTP"
+    "HTTP port": "Port HTTP",
+    "Install on console": "Installer sur la console",
+    "Choose the ELF you downloaded. It is verified before it replaces the running copy.": "Choisissez l'ELF téléchargé. Il est vérifié avant de remplacer la copie en cours.",
+    "Verifying the selected file…": "Vérification du fichier sélectionné…",
+    "Uploading to the console…": "Envoi vers la console…",
+    "Update saved. It starts on the next launch.": "Mise à jour enregistrée. Elle démarre au prochain lancement.",
+    "The file does not match the published SHA-256. Nothing was installed.": "Le fichier ne correspond pas au SHA-256 publié. Rien n'a été installé.",
+    "The selected file is not the published ELF.": "Le fichier sélectionné n'est pas l'ELF publié.",
+    "The selected file could not be read.": "Impossible de lire le fichier sélectionné.",
+    "Close the running game before updating.": "Fermez le jeu en cours avant la mise à jour.",
+    "The file is too large to upload.": "Le fichier est trop volumineux pour être envoyé.",
+    "The upload could not be completed. Check the connection and try again.": "Impossible de terminer l'envoi. Vérifiez la connexion et réessayez."
   },
   "ar": {
     "Your games. One workspace.": "ألعابك في مكان واحد.",
@@ -1284,7 +1306,18 @@
     "Engine": "المحرّك",
     "Health": "الحالة",
     "Components": "المكوّنات",
-    "HTTP port": "منفذ HTTP"
+    "HTTP port": "منفذ HTTP",
+    "Install on console": "التثبيت على الجهاز",
+    "Choose the ELF you downloaded. It is verified before it replaces the running copy.": "اختر ملف ELF الذي نزّلته. يتم التحقق منه قبل أن يستبدل النسخة الحالية.",
+    "Verifying the selected file…": "جارٍ التحقق من الملف المحدد…",
+    "Uploading to the console…": "جارٍ الرفع إلى الجهاز…",
+    "Update saved. It starts on the next launch.": "تم حفظ التحديث. سيعمل عند التشغيل التالي.",
+    "The file does not match the published SHA-256. Nothing was installed.": "الملف لا يطابق SHA-256 المنشور. لم يتم تثبيت أي شيء.",
+    "The selected file is not the published ELF.": "الملف المحدد ليس ملف ELF المنشور.",
+    "The selected file could not be read.": "تعذّرت قراءة الملف المحدد.",
+    "Close the running game before updating.": "أغلق اللعبة الجارية قبل التحديث.",
+    "The file is too large to upload.": "الملف كبير جدًا للرفع.",
+    "The upload could not be completed. Check the connection and try again.": "تعذّر إكمال الرفع. تحقق من الاتصال وحاول مجددًا."
   },
   "zh-CN": {
     "Your games. One workspace.": "您的游戏，尽在一处。",
@@ -1713,7 +1746,18 @@
     "Engine": "引擎",
     "Health": "状态",
     "Components": "组件",
-    "HTTP port": "HTTP 端口"
+    "HTTP port": "HTTP 端口",
+    "Install on console": "安装到主机",
+    "Choose the ELF you downloaded. It is verified before it replaces the running copy.": "选择你下载的 ELF。它会先经过验证，再替换当前运行的副本。",
+    "Verifying the selected file…": "正在校验所选文件…",
+    "Uploading to the console…": "正在上传到主机…",
+    "Update saved. It starts on the next launch.": "更新已保存，将在下次启动时生效。",
+    "The file does not match the published SHA-256. Nothing was installed.": "文件与公布的 SHA-256 不匹配，未安装任何内容。",
+    "The selected file is not the published ELF.": "所选文件不是已发布的 ELF。",
+    "The selected file could not be read.": "无法读取所选文件。",
+    "Close the running game before updating.": "更新前请先关闭正在运行的游戏。",
+    "The file is too large to upload.": "文件过大，无法上传。",
+    "The upload could not be completed. Check the connection and try again.": "无法完成上传。请检查连接后重试。"
   },
   "de": {
     "Your games. One workspace.": "Deine Spiele. Ein zentraler Ort.",
@@ -2142,7 +2186,18 @@
     "Engine": "Engine",
     "Health": "Status",
     "Components": "Komponenten",
-    "HTTP port": "HTTP-Port"
+    "HTTP port": "HTTP-Port",
+    "Install on console": "Auf der Konsole installieren",
+    "Choose the ELF you downloaded. It is verified before it replaces the running copy.": "Die heruntergeladene ELF auswählen. Sie wird geprüft, bevor sie die laufende Kopie ersetzt.",
+    "Verifying the selected file…": "Ausgewählte Datei wird überprüft…",
+    "Uploading to the console…": "Wird auf die Konsole hochgeladen…",
+    "Update saved. It starts on the next launch.": "Update gespeichert. Beim nächsten Start wird sie geladen.",
+    "The file does not match the published SHA-256. Nothing was installed.": "Die Datei stimmt nicht mit dem veröffentlichten SHA-256 überein. Nichts wurde installiert.",
+    "The selected file is not the published ELF.": "Die ausgewählte Datei ist nicht die veröffentlichte ELF.",
+    "The selected file could not be read.": "Die ausgewählte Datei konnte nicht gelesen werden.",
+    "Close the running game before updating.": "Laufendes Spiel vor dem Update schließen.",
+    "The file is too large to upload.": "Die Datei ist zu groß zum Hochladen.",
+    "The upload could not be completed. Check the connection and try again.": "Upload konnte nicht abgeschlossen werden. Verbindung prüfen und erneut versuchen."
   },
   "cs": {
     "Your games. One workspace.": "Your games. One workspace.",
@@ -2571,7 +2626,18 @@
     "Engine": "Engine",
     "Health": "Health",
     "Components": "Components",
-    "HTTP port": "HTTP port"
+    "HTTP port": "HTTP port",
+    "Install on console": "Install on console",
+    "Choose the ELF you downloaded. It is verified before it replaces the running copy.": "Choose the ELF you downloaded. It is verified before it replaces the running copy.",
+    "Verifying the selected file…": "Verifying the selected file…",
+    "Uploading to the console…": "Uploading to the console…",
+    "Update saved. It starts on the next launch.": "Update saved. It starts on the next launch.",
+    "The file does not match the published SHA-256. Nothing was installed.": "The file does not match the published SHA-256. Nothing was installed.",
+    "The selected file is not the published ELF.": "The selected file is not the published ELF.",
+    "The selected file could not be read.": "The selected file could not be read.",
+    "Close the running game before updating.": "Close the running game before updating.",
+    "The file is too large to upload.": "The file is too large to upload.",
+    "The upload could not be completed. Check the connection and try again.": "The upload could not be completed. Check the connection and try again."
   },
   "da": {
     "Your games. One workspace.": "Your games. One workspace.",
@@ -3000,7 +3066,18 @@
     "Engine": "Engine",
     "Health": "Health",
     "Components": "Components",
-    "HTTP port": "HTTP port"
+    "HTTP port": "HTTP port",
+    "Install on console": "Install on console",
+    "Choose the ELF you downloaded. It is verified before it replaces the running copy.": "Choose the ELF you downloaded. It is verified before it replaces the running copy.",
+    "Verifying the selected file…": "Verifying the selected file…",
+    "Uploading to the console…": "Uploading to the console…",
+    "Update saved. It starts on the next launch.": "Update saved. It starts on the next launch.",
+    "The file does not match the published SHA-256. Nothing was installed.": "The file does not match the published SHA-256. Nothing was installed.",
+    "The selected file is not the published ELF.": "The selected file is not the published ELF.",
+    "The selected file could not be read.": "The selected file could not be read.",
+    "Close the running game before updating.": "Close the running game before updating.",
+    "The file is too large to upload.": "The file is too large to upload.",
+    "The upload could not be completed. Check the connection and try again.": "The upload could not be completed. Check the connection and try again."
   },
   "nl": {
     "Your games. One workspace.": "Your games. One workspace.",
@@ -3429,7 +3506,18 @@
     "Engine": "Engine",
     "Health": "Health",
     "Components": "Components",
-    "HTTP port": "HTTP port"
+    "HTTP port": "HTTP port",
+    "Install on console": "Install on console",
+    "Choose the ELF you downloaded. It is verified before it replaces the running copy.": "Choose the ELF you downloaded. It is verified before it replaces the running copy.",
+    "Verifying the selected file…": "Verifying the selected file…",
+    "Uploading to the console…": "Uploading to the console…",
+    "Update saved. It starts on the next launch.": "Update saved. It starts on the next launch.",
+    "The file does not match the published SHA-256. Nothing was installed.": "The file does not match the published SHA-256. Nothing was installed.",
+    "The selected file is not the published ELF.": "The selected file is not the published ELF.",
+    "The selected file could not be read.": "The selected file could not be read.",
+    "Close the running game before updating.": "Close the running game before updating.",
+    "The file is too large to upload.": "The file is too large to upload.",
+    "The upload could not be completed. Check the connection and try again.": "The upload could not be completed. Check the connection and try again."
   },
   "fi": {
     "Your games. One workspace.": "Your games. One workspace.",
@@ -3858,7 +3946,18 @@
     "Engine": "Engine",
     "Health": "Health",
     "Components": "Components",
-    "HTTP port": "HTTP port"
+    "HTTP port": "HTTP port",
+    "Install on console": "Install on console",
+    "Choose the ELF you downloaded. It is verified before it replaces the running copy.": "Choose the ELF you downloaded. It is verified before it replaces the running copy.",
+    "Verifying the selected file…": "Verifying the selected file…",
+    "Uploading to the console…": "Uploading to the console…",
+    "Update saved. It starts on the next launch.": "Update saved. It starts on the next launch.",
+    "The file does not match the published SHA-256. Nothing was installed.": "The file does not match the published SHA-256. Nothing was installed.",
+    "The selected file is not the published ELF.": "The selected file is not the published ELF.",
+    "The selected file could not be read.": "The selected file could not be read.",
+    "Close the running game before updating.": "Close the running game before updating.",
+    "The file is too large to upload.": "The file is too large to upload.",
+    "The upload could not be completed. Check the connection and try again.": "The upload could not be completed. Check the connection and try again."
   },
   "el": {
     "Your games. One workspace.": "Your games. One workspace.",
@@ -4287,7 +4386,18 @@
     "Engine": "Engine",
     "Health": "Health",
     "Components": "Components",
-    "HTTP port": "HTTP port"
+    "HTTP port": "HTTP port",
+    "Install on console": "Install on console",
+    "Choose the ELF you downloaded. It is verified before it replaces the running copy.": "Choose the ELF you downloaded. It is verified before it replaces the running copy.",
+    "Verifying the selected file…": "Verifying the selected file…",
+    "Uploading to the console…": "Uploading to the console…",
+    "Update saved. It starts on the next launch.": "Update saved. It starts on the next launch.",
+    "The file does not match the published SHA-256. Nothing was installed.": "The file does not match the published SHA-256. Nothing was installed.",
+    "The selected file is not the published ELF.": "The selected file is not the published ELF.",
+    "The selected file could not be read.": "The selected file could not be read.",
+    "Close the running game before updating.": "Close the running game before updating.",
+    "The file is too large to upload.": "The file is too large to upload.",
+    "The upload could not be completed. Check the connection and try again.": "The upload could not be completed. Check the connection and try again."
   },
   "hu": {
     "Your games. One workspace.": "Your games. One workspace.",
@@ -4716,7 +4826,18 @@
     "Engine": "Engine",
     "Health": "Health",
     "Components": "Components",
-    "HTTP port": "HTTP port"
+    "HTTP port": "HTTP port",
+    "Install on console": "Install on console",
+    "Choose the ELF you downloaded. It is verified before it replaces the running copy.": "Choose the ELF you downloaded. It is verified before it replaces the running copy.",
+    "Verifying the selected file…": "Verifying the selected file…",
+    "Uploading to the console…": "Uploading to the console…",
+    "Update saved. It starts on the next launch.": "Update saved. It starts on the next launch.",
+    "The file does not match the published SHA-256. Nothing was installed.": "The file does not match the published SHA-256. Nothing was installed.",
+    "The selected file is not the published ELF.": "The selected file is not the published ELF.",
+    "The selected file could not be read.": "The selected file could not be read.",
+    "Close the running game before updating.": "Close the running game before updating.",
+    "The file is too large to upload.": "The file is too large to upload.",
+    "The upload could not be completed. Check the connection and try again.": "The upload could not be completed. Check the connection and try again."
   },
   "id": {
     "Your games. One workspace.": "Your games. One workspace.",
@@ -5145,7 +5266,18 @@
     "Engine": "Engine",
     "Health": "Health",
     "Components": "Components",
-    "HTTP port": "HTTP port"
+    "HTTP port": "HTTP port",
+    "Install on console": "Install on console",
+    "Choose the ELF you downloaded. It is verified before it replaces the running copy.": "Choose the ELF you downloaded. It is verified before it replaces the running copy.",
+    "Verifying the selected file…": "Verifying the selected file…",
+    "Uploading to the console…": "Uploading to the console…",
+    "Update saved. It starts on the next launch.": "Update saved. It starts on the next launch.",
+    "The file does not match the published SHA-256. Nothing was installed.": "The file does not match the published SHA-256. Nothing was installed.",
+    "The selected file is not the published ELF.": "The selected file is not the published ELF.",
+    "The selected file could not be read.": "The selected file could not be read.",
+    "Close the running game before updating.": "Close the running game before updating.",
+    "The file is too large to upload.": "The file is too large to upload.",
+    "The upload could not be completed. Check the connection and try again.": "The upload could not be completed. Check the connection and try again."
   },
   "it": {
     "Your games. One workspace.": "Your games. One workspace.",
@@ -5574,7 +5706,18 @@
     "Engine": "Engine",
     "Health": "Health",
     "Components": "Components",
-    "HTTP port": "HTTP port"
+    "HTTP port": "HTTP port",
+    "Install on console": "Install on console",
+    "Choose the ELF you downloaded. It is verified before it replaces the running copy.": "Choose the ELF you downloaded. It is verified before it replaces the running copy.",
+    "Verifying the selected file…": "Verifying the selected file…",
+    "Uploading to the console…": "Uploading to the console…",
+    "Update saved. It starts on the next launch.": "Update saved. It starts on the next launch.",
+    "The file does not match the published SHA-256. Nothing was installed.": "The file does not match the published SHA-256. Nothing was installed.",
+    "The selected file is not the published ELF.": "The selected file is not the published ELF.",
+    "The selected file could not be read.": "The selected file could not be read.",
+    "Close the running game before updating.": "Close the running game before updating.",
+    "The file is too large to upload.": "The file is too large to upload.",
+    "The upload could not be completed. Check the connection and try again.": "The upload could not be completed. Check the connection and try again."
   },
   "ja": {
     "Your games. One workspace.": "Your games. One workspace.",
@@ -6003,7 +6146,18 @@
     "Engine": "Engine",
     "Health": "Health",
     "Components": "Components",
-    "HTTP port": "HTTP port"
+    "HTTP port": "HTTP port",
+    "Install on console": "Install on console",
+    "Choose the ELF you downloaded. It is verified before it replaces the running copy.": "Choose the ELF you downloaded. It is verified before it replaces the running copy.",
+    "Verifying the selected file…": "Verifying the selected file…",
+    "Uploading to the console…": "Uploading to the console…",
+    "Update saved. It starts on the next launch.": "Update saved. It starts on the next launch.",
+    "The file does not match the published SHA-256. Nothing was installed.": "The file does not match the published SHA-256. Nothing was installed.",
+    "The selected file is not the published ELF.": "The selected file is not the published ELF.",
+    "The selected file could not be read.": "The selected file could not be read.",
+    "Close the running game before updating.": "Close the running game before updating.",
+    "The file is too large to upload.": "The file is too large to upload.",
+    "The upload could not be completed. Check the connection and try again.": "The upload could not be completed. Check the connection and try again."
   },
   "ko": {
     "Your games. One workspace.": "Your games. One workspace.",
@@ -6432,7 +6586,18 @@
     "Engine": "Engine",
     "Health": "Health",
     "Components": "Components",
-    "HTTP port": "HTTP port"
+    "HTTP port": "HTTP port",
+    "Install on console": "Install on console",
+    "Choose the ELF you downloaded. It is verified before it replaces the running copy.": "Choose the ELF you downloaded. It is verified before it replaces the running copy.",
+    "Verifying the selected file…": "Verifying the selected file…",
+    "Uploading to the console…": "Uploading to the console…",
+    "Update saved. It starts on the next launch.": "Update saved. It starts on the next launch.",
+    "The file does not match the published SHA-256. Nothing was installed.": "The file does not match the published SHA-256. Nothing was installed.",
+    "The selected file is not the published ELF.": "The selected file is not the published ELF.",
+    "The selected file could not be read.": "The selected file could not be read.",
+    "Close the running game before updating.": "Close the running game before updating.",
+    "The file is too large to upload.": "The file is too large to upload.",
+    "The upload could not be completed. Check the connection and try again.": "The upload could not be completed. Check the connection and try again."
   },
   "nb": {
     "Your games. One workspace.": "Your games. One workspace.",
@@ -6861,7 +7026,18 @@
     "Engine": "Engine",
     "Health": "Health",
     "Components": "Components",
-    "HTTP port": "HTTP port"
+    "HTTP port": "HTTP port",
+    "Install on console": "Install on console",
+    "Choose the ELF you downloaded. It is verified before it replaces the running copy.": "Choose the ELF you downloaded. It is verified before it replaces the running copy.",
+    "Verifying the selected file…": "Verifying the selected file…",
+    "Uploading to the console…": "Uploading to the console…",
+    "Update saved. It starts on the next launch.": "Update saved. It starts on the next launch.",
+    "The file does not match the published SHA-256. Nothing was installed.": "The file does not match the published SHA-256. Nothing was installed.",
+    "The selected file is not the published ELF.": "The selected file is not the published ELF.",
+    "The selected file could not be read.": "The selected file could not be read.",
+    "Close the running game before updating.": "Close the running game before updating.",
+    "The file is too large to upload.": "The file is too large to upload.",
+    "The upload could not be completed. Check the connection and try again.": "The upload could not be completed. Check the connection and try again."
   },
   "pl": {
     "Your games. One workspace.": "Your games. One workspace.",
@@ -7290,7 +7466,18 @@
     "Engine": "Engine",
     "Health": "Health",
     "Components": "Components",
-    "HTTP port": "HTTP port"
+    "HTTP port": "HTTP port",
+    "Install on console": "Install on console",
+    "Choose the ELF you downloaded. It is verified before it replaces the running copy.": "Choose the ELF you downloaded. It is verified before it replaces the running copy.",
+    "Verifying the selected file…": "Verifying the selected file…",
+    "Uploading to the console…": "Uploading to the console…",
+    "Update saved. It starts on the next launch.": "Update saved. It starts on the next launch.",
+    "The file does not match the published SHA-256. Nothing was installed.": "The file does not match the published SHA-256. Nothing was installed.",
+    "The selected file is not the published ELF.": "The selected file is not the published ELF.",
+    "The selected file could not be read.": "The selected file could not be read.",
+    "Close the running game before updating.": "Close the running game before updating.",
+    "The file is too large to upload.": "The file is too large to upload.",
+    "The upload could not be completed. Check the connection and try again.": "The upload could not be completed. Check the connection and try again."
   },
   "pt-BR": {
     "Your games. One workspace.": "Your games. One workspace.",
@@ -7719,7 +7906,18 @@
     "Engine": "Engine",
     "Health": "Health",
     "Components": "Components",
-    "HTTP port": "HTTP port"
+    "HTTP port": "HTTP port",
+    "Install on console": "Install on console",
+    "Choose the ELF you downloaded. It is verified before it replaces the running copy.": "Choose the ELF you downloaded. It is verified before it replaces the running copy.",
+    "Verifying the selected file…": "Verifying the selected file…",
+    "Uploading to the console…": "Uploading to the console…",
+    "Update saved. It starts on the next launch.": "Update saved. It starts on the next launch.",
+    "The file does not match the published SHA-256. Nothing was installed.": "The file does not match the published SHA-256. Nothing was installed.",
+    "The selected file is not the published ELF.": "The selected file is not the published ELF.",
+    "The selected file could not be read.": "The selected file could not be read.",
+    "Close the running game before updating.": "Close the running game before updating.",
+    "The file is too large to upload.": "The file is too large to upload.",
+    "The upload could not be completed. Check the connection and try again.": "The upload could not be completed. Check the connection and try again."
   },
   "pt-PT": {
     "Your games. One workspace.": "Your games. One workspace.",
@@ -8148,7 +8346,18 @@
     "Engine": "Engine",
     "Health": "Health",
     "Components": "Components",
-    "HTTP port": "HTTP port"
+    "HTTP port": "HTTP port",
+    "Install on console": "Install on console",
+    "Choose the ELF you downloaded. It is verified before it replaces the running copy.": "Choose the ELF you downloaded. It is verified before it replaces the running copy.",
+    "Verifying the selected file…": "Verifying the selected file…",
+    "Uploading to the console…": "Uploading to the console…",
+    "Update saved. It starts on the next launch.": "Update saved. It starts on the next launch.",
+    "The file does not match the published SHA-256. Nothing was installed.": "The file does not match the published SHA-256. Nothing was installed.",
+    "The selected file is not the published ELF.": "The selected file is not the published ELF.",
+    "The selected file could not be read.": "The selected file could not be read.",
+    "Close the running game before updating.": "Close the running game before updating.",
+    "The file is too large to upload.": "The file is too large to upload.",
+    "The upload could not be completed. Check the connection and try again.": "The upload could not be completed. Check the connection and try again."
   },
   "ro": {
     "Your games. One workspace.": "Your games. One workspace.",
@@ -8577,7 +8786,18 @@
     "Engine": "Engine",
     "Health": "Health",
     "Components": "Components",
-    "HTTP port": "HTTP port"
+    "HTTP port": "HTTP port",
+    "Install on console": "Install on console",
+    "Choose the ELF you downloaded. It is verified before it replaces the running copy.": "Choose the ELF you downloaded. It is verified before it replaces the running copy.",
+    "Verifying the selected file…": "Verifying the selected file…",
+    "Uploading to the console…": "Uploading to the console…",
+    "Update saved. It starts on the next launch.": "Update saved. It starts on the next launch.",
+    "The file does not match the published SHA-256. Nothing was installed.": "The file does not match the published SHA-256. Nothing was installed.",
+    "The selected file is not the published ELF.": "The selected file is not the published ELF.",
+    "The selected file could not be read.": "The selected file could not be read.",
+    "Close the running game before updating.": "Close the running game before updating.",
+    "The file is too large to upload.": "The file is too large to upload.",
+    "The upload could not be completed. Check the connection and try again.": "The upload could not be completed. Check the connection and try again."
   },
   "ru": {
     "Your games. One workspace.": "Your games. One workspace.",
@@ -9006,7 +9226,18 @@
     "Engine": "Engine",
     "Health": "Health",
     "Components": "Components",
-    "HTTP port": "HTTP port"
+    "HTTP port": "HTTP port",
+    "Install on console": "Install on console",
+    "Choose the ELF you downloaded. It is verified before it replaces the running copy.": "Choose the ELF you downloaded. It is verified before it replaces the running copy.",
+    "Verifying the selected file…": "Verifying the selected file…",
+    "Uploading to the console…": "Uploading to the console…",
+    "Update saved. It starts on the next launch.": "Update saved. It starts on the next launch.",
+    "The file does not match the published SHA-256. Nothing was installed.": "The file does not match the published SHA-256. Nothing was installed.",
+    "The selected file is not the published ELF.": "The selected file is not the published ELF.",
+    "The selected file could not be read.": "The selected file could not be read.",
+    "Close the running game before updating.": "Close the running game before updating.",
+    "The file is too large to upload.": "The file is too large to upload.",
+    "The upload could not be completed. Check the connection and try again.": "The upload could not be completed. Check the connection and try again."
   },
   "es": {
     "Your games. One workspace.": "Tus juegos. Un solo espacio de trabajo.",
@@ -9435,7 +9666,18 @@
     "Engine": "Motor",
     "Health": "Salud",
     "Components": "Componentes",
-    "HTTP port": "Puerto HTTP"
+    "HTTP port": "Puerto HTTP",
+    "Install on console": "Install on console",
+    "Choose the ELF you downloaded. It is verified before it replaces the running copy.": "Choose the ELF you downloaded. It is verified before it replaces the running copy.",
+    "Verifying the selected file…": "Verifying the selected file…",
+    "Uploading to the console…": "Uploading to the console…",
+    "Update saved. It starts on the next launch.": "Update saved. It starts on the next launch.",
+    "The file does not match the published SHA-256. Nothing was installed.": "The file does not match the published SHA-256. Nothing was installed.",
+    "The selected file is not the published ELF.": "The selected file is not the published ELF.",
+    "The selected file could not be read.": "The selected file could not be read.",
+    "Close the running game before updating.": "Close the running game before updating.",
+    "The file is too large to upload.": "The file is too large to upload.",
+    "The upload could not be completed. Check the connection and try again.": "The upload could not be completed. Check the connection and try again."
   },
   "sv": {
     "Your games. One workspace.": "Your games. One workspace.",
@@ -9864,7 +10106,18 @@
     "Engine": "Engine",
     "Health": "Health",
     "Components": "Components",
-    "HTTP port": "HTTP port"
+    "HTTP port": "HTTP port",
+    "Install on console": "Install on console",
+    "Choose the ELF you downloaded. It is verified before it replaces the running copy.": "Choose the ELF you downloaded. It is verified before it replaces the running copy.",
+    "Verifying the selected file…": "Verifying the selected file…",
+    "Uploading to the console…": "Uploading to the console…",
+    "Update saved. It starts on the next launch.": "Update saved. It starts on the next launch.",
+    "The file does not match the published SHA-256. Nothing was installed.": "The file does not match the published SHA-256. Nothing was installed.",
+    "The selected file is not the published ELF.": "The selected file is not the published ELF.",
+    "The selected file could not be read.": "The selected file could not be read.",
+    "Close the running game before updating.": "Close the running game before updating.",
+    "The file is too large to upload.": "The file is too large to upload.",
+    "The upload could not be completed. Check the connection and try again.": "The upload could not be completed. Check the connection and try again."
   },
   "zh-TW": {
     "Your games. One workspace.": "Your games. One workspace.",
@@ -10293,7 +10546,18 @@
     "Engine": "Engine",
     "Health": "Health",
     "Components": "Components",
-    "HTTP port": "HTTP port"
+    "HTTP port": "HTTP port",
+    "Install on console": "Install on console",
+    "Choose the ELF you downloaded. It is verified before it replaces the running copy.": "Choose the ELF you downloaded. It is verified before it replaces the running copy.",
+    "Verifying the selected file…": "Verifying the selected file…",
+    "Uploading to the console…": "Uploading to the console…",
+    "Update saved. It starts on the next launch.": "Update saved. It starts on the next launch.",
+    "The file does not match the published SHA-256. Nothing was installed.": "The file does not match the published SHA-256. Nothing was installed.",
+    "The selected file is not the published ELF.": "The selected file is not the published ELF.",
+    "The selected file could not be read.": "The selected file could not be read.",
+    "Close the running game before updating.": "Close the running game before updating.",
+    "The file is too large to upload.": "The file is too large to upload.",
+    "The upload could not be completed. Check the connection and try again.": "The upload could not be completed. Check the connection and try again."
   },
   "uk": {
     "Your games. One workspace.": "Your games. One workspace.",
@@ -10722,7 +10986,18 @@
     "Engine": "Engine",
     "Health": "Health",
     "Components": "Components",
-    "HTTP port": "HTTP port"
+    "HTTP port": "HTTP port",
+    "Install on console": "Install on console",
+    "Choose the ELF you downloaded. It is verified before it replaces the running copy.": "Choose the ELF you downloaded. It is verified before it replaces the running copy.",
+    "Verifying the selected file…": "Verifying the selected file…",
+    "Uploading to the console…": "Uploading to the console…",
+    "Update saved. It starts on the next launch.": "Update saved. It starts on the next launch.",
+    "The file does not match the published SHA-256. Nothing was installed.": "The file does not match the published SHA-256. Nothing was installed.",
+    "The selected file is not the published ELF.": "The selected file is not the published ELF.",
+    "The selected file could not be read.": "The selected file could not be read.",
+    "Close the running game before updating.": "Close the running game before updating.",
+    "The file is too large to upload.": "The file is too large to upload.",
+    "The upload could not be completed. Check the connection and try again.": "The upload could not be completed. Check the connection and try again."
   },
   "vi": {
     "Your games. One workspace.": "Your games. One workspace.",
@@ -11151,7 +11426,18 @@
     "Engine": "Engine",
     "Health": "Health",
     "Components": "Components",
-    "HTTP port": "HTTP port"
+    "HTTP port": "HTTP port",
+    "Install on console": "Install on console",
+    "Choose the ELF you downloaded. It is verified before it replaces the running copy.": "Choose the ELF you downloaded. It is verified before it replaces the running copy.",
+    "Verifying the selected file…": "Verifying the selected file…",
+    "Uploading to the console…": "Uploading to the console…",
+    "Update saved. It starts on the next launch.": "Update saved. It starts on the next launch.",
+    "The file does not match the published SHA-256. Nothing was installed.": "The file does not match the published SHA-256. Nothing was installed.",
+    "The selected file is not the published ELF.": "The selected file is not the published ELF.",
+    "The selected file could not be read.": "The selected file could not be read.",
+    "Close the running game before updating.": "Close the running game before updating.",
+    "The file is too large to upload.": "The file is too large to upload.",
+    "The upload could not be completed. Check the connection and try again.": "The upload could not be completed. Check the connection and try again."
   },
   "tr": {
     "Your games. One workspace.": "Your games. One workspace.",
@@ -11580,7 +11866,18 @@
     "Engine": "Engine",
     "Health": "Health",
     "Components": "Components",
-    "HTTP port": "HTTP port"
+    "HTTP port": "HTTP port",
+    "Install on console": "Install on console",
+    "Choose the ELF you downloaded. It is verified before it replaces the running copy.": "Choose the ELF you downloaded. It is verified before it replaces the running copy.",
+    "Verifying the selected file…": "Verifying the selected file…",
+    "Uploading to the console…": "Uploading to the console…",
+    "Update saved. It starts on the next launch.": "Update saved. It starts on the next launch.",
+    "The file does not match the published SHA-256. Nothing was installed.": "The file does not match the published SHA-256. Nothing was installed.",
+    "The selected file is not the published ELF.": "The selected file is not the published ELF.",
+    "The selected file could not be read.": "The selected file could not be read.",
+    "Close the running game before updating.": "Close the running game before updating.",
+    "The file is too large to upload.": "The file is too large to upload.",
+    "The upload could not be completed. Check the connection and try again.": "The upload could not be completed. Check the connection and try again."
   },
   "th": {
     "Your games. One workspace.": "Your games. One workspace.",
@@ -12009,7 +12306,18 @@
     "Engine": "Engine",
     "Health": "Health",
     "Components": "Components",
-    "HTTP port": "HTTP port"
+    "HTTP port": "HTTP port",
+    "Install on console": "Install on console",
+    "Choose the ELF you downloaded. It is verified before it replaces the running copy.": "Choose the ELF you downloaded. It is verified before it replaces the running copy.",
+    "Verifying the selected file…": "Verifying the selected file…",
+    "Uploading to the console…": "Uploading to the console…",
+    "Update saved. It starts on the next launch.": "Update saved. It starts on the next launch.",
+    "The file does not match the published SHA-256. Nothing was installed.": "The file does not match the published SHA-256. Nothing was installed.",
+    "The selected file is not the published ELF.": "The selected file is not the published ELF.",
+    "The selected file could not be read.": "The selected file could not be read.",
+    "Close the running game before updating.": "Close the running game before updating.",
+    "The file is too large to upload.": "The file is too large to upload.",
+    "The upload could not be completed. Check the connection and try again.": "The upload could not be completed. Check the connection and try again."
   },
   "en-US": {
     "Your games. One workspace.": "Your games. One workspace.",
@@ -12438,7 +12746,18 @@
     "Engine": "Engine",
     "Health": "Health",
     "Components": "Components",
-    "HTTP port": "HTTP port"
+    "HTTP port": "HTTP port",
+    "Install on console": "Install on console",
+    "Choose the ELF you downloaded. It is verified before it replaces the running copy.": "Choose the ELF you downloaded. It is verified before it replaces the running copy.",
+    "Verifying the selected file…": "Verifying the selected file…",
+    "Uploading to the console…": "Uploading to the console…",
+    "Update saved. It starts on the next launch.": "Update saved. It starts on the next launch.",
+    "The file does not match the published SHA-256. Nothing was installed.": "The file does not match the published SHA-256. Nothing was installed.",
+    "The selected file is not the published ELF.": "The selected file is not the published ELF.",
+    "The selected file could not be read.": "The selected file could not be read.",
+    "Close the running game before updating.": "Close the running game before updating.",
+    "The file is too large to upload.": "The file is too large to upload.",
+    "The upload could not be completed. Check the connection and try again.": "The upload could not be completed. Check the connection and try again."
   },
   "en-GB": {
     "Your games. One workspace.": "Your games. One workspace.",
@@ -12867,7 +13186,18 @@
     "Engine": "Engine",
     "Health": "Health",
     "Components": "Components",
-    "HTTP port": "HTTP port"
+    "HTTP port": "HTTP port",
+    "Install on console": "Install on console",
+    "Choose the ELF you downloaded. It is verified before it replaces the running copy.": "Choose the ELF you downloaded. It is verified before it replaces the running copy.",
+    "Verifying the selected file…": "Verifying the selected file…",
+    "Uploading to the console…": "Uploading to the console…",
+    "Update saved. It starts on the next launch.": "Update saved. It starts on the next launch.",
+    "The file does not match the published SHA-256. Nothing was installed.": "The file does not match the published SHA-256. Nothing was installed.",
+    "The selected file is not the published ELF.": "The selected file is not the published ELF.",
+    "The selected file could not be read.": "The selected file could not be read.",
+    "Close the running game before updating.": "Close the running game before updating.",
+    "The file is too large to upload.": "The file is too large to upload.",
+    "The upload could not be completed. Check the connection and try again.": "The upload could not be completed. Check the connection and try again."
   },
   "fr-FR": {
     "Your games. One workspace.": "Vos jeux. Un seul espace.",
@@ -13296,7 +13626,18 @@
     "Engine": "Moteur",
     "Health": "État",
     "Components": "Composants",
-    "HTTP port": "Port HTTP"
+    "HTTP port": "Port HTTP",
+    "Install on console": "Installer sur la console",
+    "Choose the ELF you downloaded. It is verified before it replaces the running copy.": "Choisissez l'ELF téléchargé. Il est vérifié avant de remplacer la copie en cours.",
+    "Verifying the selected file…": "Vérification du fichier sélectionné…",
+    "Uploading to the console…": "Envoi vers la console…",
+    "Update saved. It starts on the next launch.": "Mise à jour enregistrée. Elle démarre au prochain lancement.",
+    "The file does not match the published SHA-256. Nothing was installed.": "Le fichier ne correspond pas au SHA-256 publié. Rien n'a été installé.",
+    "The selected file is not the published ELF.": "Le fichier sélectionné n'est pas l'ELF publié.",
+    "The selected file could not be read.": "Impossible de lire le fichier sélectionné.",
+    "Close the running game before updating.": "Fermez le jeu en cours avant la mise à jour.",
+    "The file is too large to upload.": "Le fichier est trop volumineux pour être envoyé.",
+    "The upload could not be completed. Check the connection and try again.": "Impossible de terminer l'envoi. Vérifiez la connexion et réessayez."
   },
   "fr-CA": {
     "Your games. One workspace.": "Vos jeux. Un seul espace.",
@@ -13725,7 +14066,18 @@
     "Engine": "Moteur",
     "Health": "État",
     "Components": "Composants",
-    "HTTP port": "Port HTTP"
+    "HTTP port": "Port HTTP",
+    "Install on console": "Installer sur la console",
+    "Choose the ELF you downloaded. It is verified before it replaces the running copy.": "Choisissez l'ELF téléchargé. Il est vérifié avant de remplacer la copie en cours.",
+    "Verifying the selected file…": "Vérification du fichier sélectionné…",
+    "Uploading to the console…": "Envoi vers la console…",
+    "Update saved. It starts on the next launch.": "Mise à jour enregistrée. Elle démarre au prochain lancement.",
+    "The file does not match the published SHA-256. Nothing was installed.": "Le fichier ne correspond pas au SHA-256 publié. Rien n'a été installé.",
+    "The selected file is not the published ELF.": "Le fichier sélectionné n'est pas l'ELF publié.",
+    "The selected file could not be read.": "Impossible de lire le fichier sélectionné.",
+    "Close the running game before updating.": "Fermez le jeu en cours avant la mise à jour.",
+    "The file is too large to upload.": "Le fichier est trop volumineux pour être envoyé.",
+    "The upload could not be completed. Check the connection and try again.": "Impossible de terminer l'envoi. Vérifiez la connexion et réessayez."
   },
   "es-ES": {
     "Your games. One workspace.": "Tus juegos. Un solo espacio de trabajo.",
@@ -14154,7 +14506,18 @@
     "Engine": "Motor",
     "Health": "Salud",
     "Components": "Componentes",
-    "HTTP port": "Puerto HTTP"
+    "HTTP port": "Puerto HTTP",
+    "Install on console": "Install on console",
+    "Choose the ELF you downloaded. It is verified before it replaces the running copy.": "Choose the ELF you downloaded. It is verified before it replaces the running copy.",
+    "Verifying the selected file…": "Verifying the selected file…",
+    "Uploading to the console…": "Uploading to the console…",
+    "Update saved. It starts on the next launch.": "Update saved. It starts on the next launch.",
+    "The file does not match the published SHA-256. Nothing was installed.": "The file does not match the published SHA-256. Nothing was installed.",
+    "The selected file is not the published ELF.": "The selected file is not the published ELF.",
+    "The selected file could not be read.": "The selected file could not be read.",
+    "Close the running game before updating.": "Close the running game before updating.",
+    "The file is too large to upload.": "The file is too large to upload.",
+    "The upload could not be completed. Check the connection and try again.": "The upload could not be completed. Check the connection and try again."
   },
   "es-419": {
     "Your games. One workspace.": "Tus juegos. Un solo espacio de trabajo.",
@@ -14583,6 +14946,17 @@
     "Engine": "Motor",
     "Health": "Salud",
     "Components": "Componentes",
-    "HTTP port": "Puerto HTTP"
+    "HTTP port": "Puerto HTTP",
+    "Install on console": "Install on console",
+    "Choose the ELF you downloaded. It is verified before it replaces the running copy.": "Choose the ELF you downloaded. It is verified before it replaces the running copy.",
+    "Verifying the selected file…": "Verifying the selected file…",
+    "Uploading to the console…": "Uploading to the console…",
+    "Update saved. It starts on the next launch.": "Update saved. It starts on the next launch.",
+    "The file does not match the published SHA-256. Nothing was installed.": "The file does not match the published SHA-256. Nothing was installed.",
+    "The selected file is not the published ELF.": "The selected file is not the published ELF.",
+    "The selected file could not be read.": "The selected file could not be read.",
+    "Close the running game before updating.": "Close the running game before updating.",
+    "The file is too large to upload.": "The file is too large to upload.",
+    "The upload could not be completed. Check the connection and try again.": "The upload could not be completed. Check the connection and try again."
   }
 }

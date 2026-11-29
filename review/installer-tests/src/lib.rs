@@ -39,4 +39,33 @@ fn setup()->(std::path::PathBuf,web::State){let root=Path::new("/tmp/davinci-ins
 #[test]fn external_install_badge_requires_exact_owned_package_and_receipt(){let _g=LOCK.lock().unwrap();let(src,state)=setup();assert!(!installer::external_install(&src));let i=installer::Installer::default();i.queue_to(src.clone(),"/tmp/davinci-installer-external").unwrap();i.run(&state);assert_eq!(i.status()["phase"],"complete");let dir=src.parent().unwrap().join("DAVINCI-CORE/Games/PPSA12345");let pkg=dir.join("PPSA12345.pkg");assert!(installer::external_install(&pkg));let wrong=dir.join("Archive.pkg");fs::copy(&pkg,&wrong).unwrap();assert!(!installer::external_install(&wrong));fs::remove_file(dir.join("install.json")).unwrap();assert!(!installer::external_install(&pkg));assert!(src.exists());}
 #[test]fn internal_install_is_not_reported_as_external(){let _g=LOCK.lock().unwrap();let(src,state)=setup();let i=installer::Installer::default();i.queue(src).unwrap();i.run(&state);assert_eq!(i.status()["phase"],"complete");assert!(!installer::external_install(Path::new("/user/app/PPSA12345/app.pkg")));}
 
+// R1: the sweep only ever removes our own interrupted staging.
+#[test]fn sweep_removes_only_our_abandoned_staging(){let _g=LOCK.lock().unwrap();let(_src,_state)=setup();let root=Path::new(installer::ROOT);
+ // Ours: a valid title id, a partial copy, nothing committed and no receipt to explain it.
+ let mine=root.join("PPSA11111");fs::create_dir_all(&mine).unwrap();fs::write(mine.join("package.part"),b"abandoned copy").unwrap();
+ // Ours with the metadata our own install wrote: the receipt and the partial copy go, the
+ // directory stays (sce_sys was never ours to delete) and the unknown files are reported.
+ let ours=root.join("PPSA22222");fs::create_dir_all(ours.join("sce_sys")).unwrap();fs::write(ours.join("sce_sys/param.json"),br#"{"titleId":"PPSA22222"}"#).unwrap();fs::write(ours.join("package.part"),b"staged").unwrap();fs::write(ours.join("install.json"),br#"{"owner":"DAVVINCI CORE installer","title_id":"PPSA22222","size":6}"#).unwrap();
+ // Not ours: a foreign receipt.
+ let foreign=root.join("PPSA33333");fs::create_dir_all(&foreign).unwrap();fs::write(foreign.join("package.part"),b"theirs").unwrap();fs::write(foreign.join("install.json"),br#"{"owner":"someone else","title_id":"PPSA33333"}"#).unwrap();
+ // Not ours: a running/installed title keeps its staging alone.
+ let live=root.join("PPSA44444");fs::create_dir_all(&live).unwrap();fs::write(live.join("eboot.bin"),b"game").unwrap();fs::write(live.join("package.part"),b"in flight").unwrap();
+ // Not ours: a committed package with a stale partial next to it.
+ let done=root.join("PPSA55555");fs::create_dir_all(&done).unwrap();fs::write(done.join("app.pkg"),b"committed").unwrap();fs::write(done.join("package.part"),b"stale").unwrap();
+ let swept=installer::sweep_staging();
+ assert!(swept.contains(&"PPSA11111".to_string()));assert!(swept.contains(&"PPSA22222".to_string()));
+ assert!(!swept.contains(&"PPSA33333".to_string()));assert!(!swept.contains(&"PPSA44444".to_string()));assert!(!swept.contains(&"PPSA55555".to_string()));
+ assert!(!mine.exists());
+ assert!(ours.join("sce_sys/param.json").is_file());assert!(!ours.join("package.part").exists());assert!(!ours.join("install.json").exists());
+ assert_eq!(fs::read(foreign.join("package.part")).unwrap(),b"theirs");assert_eq!(fs::read(foreign.join("install.json")).unwrap(),br#"{"owner":"someone else","title_id":"PPSA33333"}"#);
+ assert_eq!(fs::read(live.join("package.part")).unwrap(),b"in flight");
+ assert_eq!(fs::read(done.join("package.part")).unwrap(),b"stale");assert_eq!(fs::read(done.join("app.pkg")).unwrap(),b"committed");
+ for d in [ours,foreign,live,done]{fs::remove_dir_all(d).unwrap();}
+ fs::remove_dir_all(root.join("PPSA11111")).ok();}
+
+// A title whose staging is swept must install again instead of hitting "already contains package data".
+#[test]fn sweep_lets_an_interrupted_install_retry(){let _g=LOCK.lock().unwrap();let(src,state)=setup();let dir=Path::new(installer::ROOT).join("PPSA12345");fs::create_dir_all(&dir).unwrap();fs::write(dir.join("package.part"),b"interrupted copy").unwrap();
+ let i=installer::Installer::default();i.queue(src.clone()).unwrap();i.run(&state);
+ assert_eq!(i.status()["phase"],"complete");assert!(!dir.join("package.part").exists());assert_eq!(fs::read(&src).unwrap(),fs::read(dir.join("app.pkg")).unwrap());assert!(src.is_file());}
+
 }

@@ -23,6 +23,11 @@ pub fn log_line(line: &str) {
     // Serialized, so two threads never rotate at once. A poisoned lock still logs.
     static LOCK: std::sync::Mutex<()> = std::sync::Mutex::new(());
     let guard = LOCK.lock().unwrap_or_else(|e| e.into_inner());
+    // One prefix for both sinks, computed inside the lock so file and stdout always agree:
+    // the log becomes correlatable with the kernel log and the telemetry without every caller
+    // having to remember to timestamp its own lines.
+    let line = format!("[{}] {line}", wall_clock());
+    let line = line.as_str();
     let open = || std::fs::OpenOptions::new().create(true).append(true).open(LOG_PATH);
     let on = LOG_FILE.load(std::sync::atomic::Ordering::Relaxed);
     let mut f = if on { open() } else { Err(io::ErrorKind::Unsupported.into()) };
@@ -139,8 +144,9 @@ fn toast_icon() -> bool {
     ok
 }
 
-/// A Unix time as `2000-01-01T12:00:00.000Z` (Howard Hinnant's days-to-civil).
-fn utc_time(secs: u64) -> String {
+/// Civil date and time of a Unix time (Howard Hinnant's days-to-civil), `sep` between the date
+/// and the time: `T` for the toast's ISO-8601, a space for the log's `[...]` prefix.
+fn civil(secs: u64, sep: char) -> String {
     let (days, rem) = (secs / 86_400, secs % 86_400);
     let z = days as i64 + 719_468;
     let (era, doe) = (z.div_euclid(146_097), z.rem_euclid(146_097));
@@ -151,7 +157,36 @@ fn utc_time(secs: u64) -> String {
     let month = if mp < 10 { mp + 3 } else { mp - 9 };
     let year = yoe + era * 400 + i64::from(month <= 2);
     let (h, m, s) = (rem / 3600, rem / 60 % 60, rem % 60);
-    format!("{year:04}-{month:02}-{day:02}T{h:02}:{m:02}:{s:02}.000Z")
+    format!("{year:04}-{month:02}-{day:02}{sep}{h:02}:{m:02}:{s:02}")
+}
+
+fn utc_time(secs: u64) -> String {
+    format!("{}.000Z", civil(secs, 'T'))
+}
+
+/// The `[2026-11-29 19:21:51]` prefix of every log line: the console's local time when libc can
+/// resolve one (TZ data may be missing on a console), UTC otherwise. Timestamps are what make
+/// davinci-core.log correlatable with the kernel log and the telemetry.
+fn wall_clock() -> String {
+    let secs = std::time::SystemTime::now()
+        .duration_since(std::time::UNIX_EPOCH)
+        .map_or(0, |d| d.as_secs());
+    unsafe {
+        let mut tm: libc::tm = std::mem::zeroed();
+        let now = secs as libc::time_t;
+        if !libc::localtime_r(&now, &mut tm).is_null() {
+            return format!(
+                "{:04}-{:02}-{:02} {:02}:{:02}:{:02}",
+                tm.tm_year + 1900,
+                tm.tm_mon + 1,
+                tm.tm_mday,
+                tm.tm_hour,
+                tm.tm_min,
+                tm.tm_sec
+            );
+        }
+    }
+    civil(secs, ' ')
 }
 
 /// The ShadowMountPlus toast shape (its TOASTS.md, via dump-forge notice.rs):

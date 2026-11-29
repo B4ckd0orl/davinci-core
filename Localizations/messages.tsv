@@ -425,3 +425,14 @@ Engine|Moteur|المحرّك|引擎|Engine
 Health|État|الحالة|状态|Status
 Components|Composants|المكوّنات|组件|Komponenten
 HTTP port|Port HTTP|منفذ HTTP|HTTP 端口|HTTP-Port
+Install on console|Installer sur la console|التثبيت على الجهاز|安装到主机|Auf der Konsole installieren
+Choose the ELF you downloaded. It is verified before it replaces the running copy.|Choisissez l'ELF téléchargé. Il est vérifié avant de remplacer la copie en cours.|اختر ملف ELF الذي نزّلته. يتم التحقق منه قبل أن يستبدل النسخة الحالية.|选择你下载的 ELF。它会先经过验证，再替换当前运行的副本。|Die heruntergeladene ELF auswählen. Sie wird geprüft, bevor sie die laufende Kopie ersetzt.
+Verifying the selected file…|Vérification du fichier sélectionné…|جارٍ التحقق من الملف المحدد…|正在校验所选文件…|Ausgewählte Datei wird überprüft…
+Uploading to the console…|Envoi vers la console…|جارٍ الرفع إلى الجهاز…|正在上传到主机…|Wird auf die Konsole hochgeladen…
+Update saved. It starts on the next launch.|Mise à jour enregistrée. Elle démarre au prochain lancement.|تم حفظ التحديث. سيعمل عند التشغيل التالي.|更新已保存，将在下次启动时生效。|Update gespeichert. Beim nächsten Start wird sie geladen.
+The file does not match the published SHA-256. Nothing was installed.|Le fichier ne correspond pas au SHA-256 publié. Rien n'a été installé.|الملف لا يطابق SHA-256 المنشور. لم يتم تثبيت أي شيء.|文件与公布的 SHA-256 不匹配，未安装任何内容。|Die Datei stimmt nicht mit dem veröffentlichten SHA-256 überein. Nichts wurde installiert.
+The selected file is not the published ELF.|Le fichier sélectionné n'est pas l'ELF publié.|الملف المحدد ليس ملف ELF المنشور.|所选文件不是已发布的 ELF。|Die ausgewählte Datei ist nicht die veröffentlichte ELF.
+The selected file could not be read.|Impossible de lire le fichier sélectionné.|تعذّرت قراءة الملف المحدد.|无法读取所选文件。|Die ausgewählte Datei konnte nicht gelesen werden.
+Close the running game before updating.|Fermez le jeu en cours avant la mise à jour.|أغلق اللعبة الجارية قبل التحديث.|更新前请先关闭正在运行的游戏。|Laufendes Spiel vor dem Update schließen.
+The file is too large to upload.|Le fichier est trop volumineux pour être envoyé.|الملف كبير جدًا للرفع.|文件过大，无法上传。|Die Datei ist zu groß zum Hochladen.
+The upload could not be completed. Check the connection and try again.|Impossible de terminer l'envoi. Vérifiez la connexion et réessayez.|تعذّر إكمال الرفع. تحقق من الاتصال وحاول مجددًا.|无法完成上传。请检查连接后重试。|Upload konnte nicht abgeschlossen werden. Verbindung prüfen und erneut versuchen.

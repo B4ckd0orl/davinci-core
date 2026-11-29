@@ -39,6 +39,9 @@
       var a=r.assets.find(function (x) { return x && typeof x.name==='string' && /^DAVINCI-CORE(?:-[0-9A-Za-z.+-]+)?\.elf$/i.test(x.name) && x.state==='uploaded' && Number.isFinite(x.size) && x.size>0 && assetURL(x.browser_download_url,r.tag_name,x.name); });
       if (!a || (best && compare(v,best.version)<=0)) return;
       best={version:v,tag:r.tag_name,url:a.browser_download_url,name:a.name,size:a.size,
+        // GitHub's integrity digest for the asset ("sha256:<hex>"): the push verifies the file
+        // against it before it can replace the running copy.
+        digest:typeof a.digest==='string'&&/^sha256:[0-9a-f]{64}$/i.test(a.digest)?a.digest.toLowerCase():null,
         page:'https://github.com/B4ckd0orl/davinci-core/releases/tag/'+encodeURIComponent(r.tag_name),
         notes:typeof r.body==='string'?r.body.slice(0,4000):'',prerelease:r.prerelease===true||v.pre.length>0};
     });

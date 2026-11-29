@@ -482,7 +482,7 @@ fn compose_fakelib(src: &Source, s: &Settings, pkg: Option<(&Io, &Pkg)>) -> Resu
     if s.inject_ampr {
         copy_flat(Path::new(AMPR_DIR), &fakelib, ampr_copied)?;
     }
-    fs::write(dir.join(AMPR_STATE), ampr_state(s).to_string())
+    crate::fsutil::write_durable(&dir.join(AMPR_STATE), ampr_state(s).to_string().as_bytes())
 }
 
 /// Recomposes only fakelib/ (Fresh::Fakelib): no extraction besides a pkg's own fakelib, no
@@ -530,14 +530,17 @@ fn finish(dir: &Path, src: &Source, s: &Settings, start: SystemTime, before: &Ha
             list.push('\n');
         }
     }
-    fs::write(dir.join(BUILT), list)?;
+    crate::fsutil::write_durable(&dir.join(BUILT), list.as_bytes())?;
     write_done(dir, src, s, start)
 }
 
 /// Writes `.done` with mtime `start`, so an input changed during the build is newer than it.
+/// `.done` is the commit record of the whole build: if it is renamed but empty (a power cut
+/// mid-write), load() reads an unparsable stamp and rebuilds a cache that is already fine, so it
+/// gets the durable write too; the mtime is set after, on the file that is actually there.
 fn write_done(dir: &Path, src: &Source, s: &Settings, start: SystemTime) -> Result<()> {
     let done = dir.join(DONE);
-    fs::write(&done, stamp(src, s).to_string())?;
+    crate::fsutil::write_durable(&done, stamp(src, s).to_string().as_bytes())?;
     File::options().write(true).open(&done)?.set_modified(start)
 }
 
@@ -611,7 +614,7 @@ fn build_inner(src: &Source, s: &Settings, before: &HashSet<PathBuf>) -> Result<
     // launch.rs mounts the pkg's folder on the runtime source mount; the runtime package descriptor names the pkg in it for ng.
     fs::create_dir_all(dir.join(PKG_MOUNT_DIR))?;
     let name = src.path.file_name().and_then(|n| n.to_str()).ok_or_else(|| bad(format!("{}: file name is not UTF-8", src.path.display())))?;
-    fs::write(dir.join(IMAGE_FILE), format!("{PKG_MOUNT_DIR}/{name}"))?;
+    crate::fsutil::write_durable(&dir.join(IMAGE_FILE), format!("{PKG_MOUNT_DIR}/{name}").as_bytes())?;
     let files: Vec<IndexFile> = files.into_values().collect();
     ampr_index::write(&dir, &src.path, &files)?;
     finish(&dir, src, s, start, before)

@@ -79,7 +79,7 @@ mod tests {
         let mut record=vec![0u8;500];record[..4].copy_from_slice(&700i32.to_ne_bytes());assert!(dependency_presence(&record).is_err());
     }
     #[test] fn unrelated_processes_do_not_match() {
-        let mut record=vec![0u8;600];record[..4].copy_from_slice(&600i32.to_ne_bytes());record[447..452].copy_from_slice(b"davinci");assert_eq!(dependency_presence(&record),Ok((false,false)));
+        let mut record=vec![0u8;600];record[..4].copy_from_slice(&600i32.to_ne_bytes());record[447..454].copy_from_slice(b"davinci");assert_eq!(dependency_presence(&record),Ok((false,false)));
     }
     #[test] fn boot_markers_separate_boots_and_reject_invalid_time() {
         assert_ne!(attempt_name(Some((100,0))),attempt_name(Some((101,0))));

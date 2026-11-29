@@ -44,6 +44,10 @@ impl Installer{
   if dest.free<needed{return Err(io::Error::other("Not enough destination storage for PKG and working reserve"));}
   if state.games.lock().unwrap().iter().any(|g|g.src.title_id==tid&&(g.src.drive=="/data"||(dest.external&&g.src.path!=source))){return Err(io::Error::other("This title already has another library source; nothing was overwritten"));}
   dest.create_root()?;let dir=dest.root.join(&tid);
+  // A previous attempt that died mid-copy left package.part behind; without this sweep every
+  // retry of the title stops at "System destination already contains package data". Skipped
+  // while a game runs (same pause rule as the rest of the install).
+  if !state.paused(){let swept=sweep_staging();if !swept.is_empty(){log!("installer: cleared abandoned staging for {}",swept.join(", "));}}
   let created_dir=match fs::create_dir(&dir){Ok(())=>true,Err(e)if e.kind()==io::ErrorKind::AlreadyExists&&!dest.external=>{
    let m=fs::symlink_metadata(&dir)?;let param=dir.join("sce_sys/param.json");
    if !m.is_dir()||m.file_type().is_symlink()||dir.canonicalize()?!=dir||param.canonicalize()?!=param||!metadata_title_matches(&param,&tid)||crate::cache::pkg_source(&tid).as_deref()!=source.to_str()||dir.join("eboot.bin").exists(){return Err(io::Error::other("Existing system title is not this DAVINCI source; nothing was overwritten"));}false
@@ -83,6 +87,53 @@ impl Installer{
   }result
  })();if let Err(e)=result{log!("PKG installation {}: {e}",path.display());let mut j=self.job.lock().unwrap();j["phase"]=json!("error");j["error"]=json!(e.to_string());}state.wake();}
 }
+/// Deletes the debris of an install that died between staging and the commit rename (R1):
+/// `<root>/<TID>/package.part` plus our own `install.json`. Only a direct child of a managed root
+/// qualifies: a valid title id, a real directory (no symlink), our staging file present, and no
+/// `app.pkg` / `<TID>.pkg` / `eboot.bin` (a committed or running title). `sce_sys` may only be
+/// there when our receipt proves we put it there; anything else is reported and kept, never
+/// deleted. Without this, every retry of that title fails with "already contains package data"
+/// and the partial copy is stranded forever.
+/// Returns the directories swept (also logged with the bytes recovered).
+pub fn sweep_staging() -> Vec<String> {
+    let mut swept = Vec::new();
+    for root in managed_roots() {
+        if root.canonicalize().ok().as_ref() != Some(&root) { continue; }
+        let Ok(entries) = fs::read_dir(&root) else { continue; };
+        for entry in entries.flatten() {
+            let dir = entry.path();
+            let tid = entry.file_name().to_string_lossy().into_owned();
+            if !crate::scan::valid_tid(&tid) || dir.canonicalize().ok().as_ref() != Some(&dir) { continue; }
+            let Ok(m) = fs::symlink_metadata(&dir) else { continue; };
+            if !m.is_dir() || m.file_type().is_symlink() { continue; }
+            let part = dir.join("package.part");
+            let Ok(pm) = fs::symlink_metadata(&part) else { continue; };
+            if !pm.is_file() || pm.file_type().is_symlink() { continue; }
+            let pkg = dir.join(if root == Path::new(ROOT) { "app.pkg".to_owned() } else { format!("{tid}.pkg") });
+            if fs::symlink_metadata(&pkg).is_ok() || fs::symlink_metadata(dir.join("eboot.bin")).is_ok() { continue; }
+            let receipt = dir.join("install.json");
+            let ours = fs::read(&receipt).ok()
+                .and_then(|b| serde_json::from_slice::<Value>(&b).ok())
+                .is_some_and(|v| v["owner"] == "DAVVINCI CORE installer" && v["title_id"] == tid);
+            // sce_sys without our receipt, or a receipt that is not ours: someone else's title.
+            if fs::symlink_metadata(&receipt).is_ok() && !ours { continue; }
+            if fs::symlink_metadata(dir.join("sce_sys")).is_ok() && !ours { continue; }
+            let bytes = pm.len();
+            if fs::remove_file(&part).is_err() { continue; }
+            if ours { let _ = fs::remove_file(&receipt); }
+            let left = fs::read_dir(&dir).map(|e| e.flatten().count()).unwrap_or(usize::MAX);
+            if left == 0 {
+                let _ = fs::remove_dir(&dir);
+            } else {
+                log!("{tid}: install directory kept; {left} unknown file(s) left untouched");
+            }
+            log!("{tid}: removed abandoned staging ({bytes} bytes recovered)");
+            swept.push(tid);
+        }
+    }
+    swept
+}
+
 pub fn external(path:&Path,directory:bool)->io::Result<PathBuf>{
  if path.components().any(|c|!matches!(c,std::path::Component::RootDir|std::path::Component::Normal(_))){return Err(io::Error::other("Invalid external path"));}
  let canonical=path.canonicalize()?;if canonical!=path{return Err(io::Error::other("External symlinks are not supported"));}

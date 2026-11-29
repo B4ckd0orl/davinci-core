@@ -93,11 +93,14 @@ impl State {
         self.wake.notify_all();
     }
 
-    /// Blocks until `wake` or `timeout`, then clears the flag.
-    pub fn wait(&self, timeout: Duration) {
+    /// Blocks until `wake` or `timeout`, then clears the flag. True when a wake ended the wait
+    /// (something changed and the loop must run at its normal pace again), false on timeout.
+    pub fn wait(&self, timeout: Duration) -> bool {
         let flag = self.rescan.lock().unwrap();
-        let (mut flag, _) = self.wake.wait_timeout_while(flag, timeout, |f| !*f).unwrap();
+        let (mut flag, outcome) = self.wake.wait_timeout_while(flag, timeout, |f| !*f).unwrap();
+        let woken = !outcome.timed_out();
         *flag = false;
+        woken
     }
 
     /// A game runs: no scan/build/register/purge until it exits (requests stay queued).
@@ -212,15 +215,33 @@ fn handle(state: &State, mut conn: TcpStream) -> std::io::Result<()> {
     conn.set_read_timeout(Some(Duration::from_secs(5)))?;
     conn.set_write_timeout(Some(Duration::from_secs(10)))?;
     let loopback = conn.peer_addr().map(|a| a.ip().is_loopback()).unwrap_or(false);
-    let r = match read_request(&mut conn)? {
-        Ok((head, body)) => route(state, &head, &body, loopback),
+    let r = match read_head(&mut conn)? {
         Err(code) => reply(code, "text/plain", "bad or too large request"),
+        Ok((head, head_len, leftover)) => {
+            // Content-Length decides how much body follows; the head itself is already bounded
+            // by read_head, but head + body must still fit MAX_REQUEST (413) — except for the
+            // update push, which streams its (large) body straight to disk.
+            match content_length(&head) {
+                Err(code) => reply(code, "text/plain", "bad or too large request"),
+                Ok(len) if request_line(&head) == ("POST", "/api/update") => {
+                    update_push(state, &mut conn, &head, leftover, len)
+                }
+                Ok(len) => match head_len.checked_add(4).and_then(|n| n.checked_add(len)) {
+                    Some(n) if n <= MAX_REQUEST => match read_body(&mut conn, leftover, len)? {
+                        Ok(body) => route(state, &head, &body, loopback),
+                        Err(code) => reply(code, "text/plain", "bad or too large request"),
+                    },
+                    _ => reply(413, "text/plain", "bad or too large request"),
+                },
+            }
+        }
     };
     let reason = match r.code {
         200 => "OK",
         204 => "No Content",
         400 => "Bad Request",
         404 => "Not Found",
+        408 => "Request Timeout",
         409 => "Conflict",
         413 => "Content Too Large",
         431 => "Request Header Fields Too Large",
@@ -238,40 +259,19 @@ fn handle(state: &State, mut conn: TcpStream) -> std::io::Result<()> {
     conn.flush()
 }
 
-/// Request line + headers, and the body by Content-Length; Err(status) when the head exceeds
-/// MAX_REQUEST (431), the whole request would (413), or Content-Length is not a number (400).
-fn read_request(conn: &mut TcpStream) -> std::io::Result<Result<(String, Vec<u8>), u16>> {
+/// The request head only: the request line + headers (up to CRLFCRLF), its byte length, and the
+/// bytes already read past it (the start of the body, possibly empty). Err(431) when the head
+/// alone exceeds MAX_REQUEST; an I/O error means the connection died first.
+fn read_head(conn: &mut TcpStream) -> std::io::Result<Result<(String, usize, Vec<u8>), u16>> {
     let mut buf = Vec::with_capacity(1024);
     let mut chunk = [0u8; 2048];
-    // (end of the head, end of the body)
-    let mut need: Option<(usize, usize)> = None;
     loop {
-        if need.is_none() {
-            if let Some(end) = buf.windows(4).position(|w| w == b"\r\n\r\n") {
-                let head = String::from_utf8_lossy(&buf[..end]).into_owned();
-                let len = head.lines().find_map(|l| {
-                    let (k, v) = l.split_once(':')?;
-                    k.trim().eq_ignore_ascii_case("content-length").then(|| v.trim().parse::<usize>())
-                });
-                let len = match len {
-                    None => 0,
-                    Some(Ok(n)) => n,
-                    Some(Err(_)) => return Ok(Err(400)),
-                };
-                // checked: a huge Content-Length must not wrap (panic=abort would end the payload).
-                match (end + 4).checked_add(len) {
-                    Some(n) if n <= MAX_REQUEST => need = Some((end, n)),
-                    _ => return Ok(Err(413)),
-                }
-            }
+        if let Some(end) = buf.windows(4).position(|w| w == b"\r\n\r\n") {
+            let head = String::from_utf8_lossy(&buf[..end]).into_owned();
+            return Ok(Ok((head, end, buf[end + 4..].to_vec())));
         }
-        match need {
-            Some((end, n)) if buf.len() >= n => {
-                let head = String::from_utf8_lossy(&buf[..end]).into_owned();
-                return Ok(Ok((head, buf[end + 4..n].to_vec())));
-            }
-            None if buf.len() > MAX_REQUEST => return Ok(Err(431)),
-            _ => {}
+        if buf.len() > MAX_REQUEST {
+            return Ok(Err(431));
         }
         let n = conn.read(&mut chunk)?;
         if n == 0 {
@@ -279,6 +279,73 @@ fn read_request(conn: &mut TcpStream) -> std::io::Result<Result<(String, Vec<u8>
         }
         buf.extend_from_slice(&chunk[..n]);
     }
+}
+
+/// Content-Length of the head: 0 when absent, Err(400) when present but not a number.
+fn content_length(head: &str) -> Result<usize, u16> {
+    let found = head.lines().find_map(|l| {
+        let (k, v) = l.split_once(':')?;
+        k.trim().eq_ignore_ascii_case("content-length").then(|| v.trim().parse::<usize>())
+    });
+    match found {
+        None => Ok(0),
+        Some(Ok(n)) => Ok(n),
+        Some(Err(_)) => Err(400),
+    }
+}
+
+/// (method, path) of the request line, query string stripped.
+fn request_line(head: &str) -> (&str, &str) {
+    let mut parts = head.lines().next().unwrap_or("").split(' ');
+    let method = parts.next().unwrap_or("");
+    let target = parts.next().unwrap_or("");
+    let (path, _) = target.split_once('?').unwrap_or((target, ""));
+    (method, path)
+}
+
+/// The body of a normal request: the bytes already past the head, then the rest from the socket.
+/// Err(400) if the connection ends before Content-Length bytes arrive.
+fn read_body(conn: &mut TcpStream, leftover: Vec<u8>, len: usize) -> std::io::Result<Result<Vec<u8>, u16>> {
+    let mut body = leftover;
+    body.truncate(len);
+    let mut chunk = [0u8; 2048];
+    while body.len() < len {
+        let n = conn.read(&mut chunk)?;
+        if n == 0 {
+            return Ok(Err(400));
+        }
+        let take = (len - body.len()).min(n);
+        body.extend_from_slice(&chunk[..take]);
+    }
+    Ok(Ok(body))
+}
+
+/// `POST /api/update`: the browser pushes the new release ELF. The body is streamed to disk and
+/// verified (size, ELF header, SHA-256 against the digest the browser hashed) before an atomic
+/// swap, so a truncated or substituted upload can never damage the copy the tile boots.
+fn update_push(state: &State, conn: &mut TcpStream, head: &str, leftover: Vec<u8>, len: usize) -> Reply {
+    if state.paused() {
+        return reply(409, "text/plain", "Close the running game before updating");
+    }
+    let sha = head
+        .lines()
+        .skip(1)
+        .find_map(|l| {
+            let (k, v) = l.split_once(':')?;
+            k.trim().eq_ignore_ascii_case(crate::update::SHA_HEADER).then(|| v.trim())
+        })
+        .unwrap_or("");
+    // A stalled upload must not hold the connection (and the single upload slot) forever.
+    let _ = conn.set_read_timeout(Some(Duration::from_secs(30)));
+    let saved = match crate::update::receive(leftover, conn, len, sha, std::path::Path::new(crate::SELF_COPY)) {
+        Ok(saved) => saved,
+        Err((code, message)) => {
+            log!("update refused ({code}): {message}");
+            return reply(code, "text/plain", message);
+        }
+    };
+    log!("update: {saved} bytes saved to {}; it starts on the next launch", crate::SELF_COPY);
+    reply(200, "application/json", format!("{{\"saved\":{saved}}}"))
 }
 
 fn route(state: &State, head: &str, body: &[u8], loopback: bool) -> Reply {

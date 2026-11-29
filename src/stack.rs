@@ -113,7 +113,15 @@ fn shadow_ready(port: u16) -> bool {
 }
 fn install(path: &str, bytes: &[u8]) -> Result<(), String> {
     if fs::read(path).is_ok_and(|b| b == bytes) { return Ok(()); }
-    if Path::new(path).exists() { return Err(format!("Existing different payload left untouched: {path}")); }
+    if Path::new(path).exists() {
+        // A different on-disk payload (a hand-placed debug ELF, or one from another release) is
+        // moved aside, never destroyed: the pinned bytes below must land, and the foreign copy
+        // stays recoverable for whoever put it there.
+        let secs = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map_or(0, |d| d.as_secs());
+        let quarantine = format!("{path}.foreign-{secs}");
+        fs::rename(path, &quarantine).map_err(|e| format!("Existing different payload at {path} could not be preserved as {quarantine}: {e}"))?;
+        log!("unified: preserved existing different payload as {quarantine} ({} bytes pinned in its place)", bytes.len());
+    }
     // PS5 returned EOPNOTSUPP for hard-link publication. Exclusive creation needs no link syscall.
     let mut file=OpenOptions::new().write(true).create_new(true).open(path).map_err(|e|format!("Create {path}: {e}"))?;
     file.write_all(bytes).and_then(|_|file.sync_all()).map_err(|e|format!("Write {path}: {e}"))?;
@@ -349,9 +357,16 @@ mod tests {
         let body=b"{\"status\":16}";let mut response=format!("HTTP/1.1 200 OK\r\nContent-Length: {}\r\n\r\n",body.len()).into_bytes();response.extend_from_slice(body);
         let (port,worker)=server(response);assert!(engine_json(port,"/api/v1/scan",json!({}),2).is_err());worker.join().unwrap();
     }
-    #[test] fn installs_are_idempotent_and_do_not_overwrite_owner_files() {
+    #[test] fn installs_are_idempotent_and_preserve_a_different_owner_payload() {
         let dir=std::env::temp_dir().join(format!("davinci-stack-{}",std::process::id()));fs::create_dir_all(&dir).unwrap();let path=dir.join("service.elf");let path=path.to_str().unwrap();
-        install(path,b"pinned").unwrap(); install(path,b"pinned").unwrap(); assert!(install(path,b"changed").is_err());assert_eq!(fs::read(path).unwrap(),b"pinned");fs::remove_dir_all(dir).unwrap();
+        install(path,b"pinned").unwrap(); install(path,b"pinned").unwrap();
+        // A payload placed by hand (or shipped by another release) is quarantined, not destroyed,
+        // and the pinned bytes take its place.
+        install(path,b"changed").unwrap();
+        assert_eq!(fs::read(path).unwrap(),b"changed");
+        let mut kept:Vec<_>=fs::read_dir(&dir).unwrap().filter_map(|e|e.ok()).map(|e|e.file_name().to_string_lossy().into_owned()).filter(|n|n.contains(".foreign-")).collect();
+        kept.sort();assert_eq!(kept.len(),1);assert_eq!(fs::read(dir.join(&kept[0])).unwrap(),b"pinned");
+        fs::remove_dir_all(dir).unwrap();
     }
     #[test] fn image_metadata_preserves_real_source_and_unknown_cache() {
         let g=normalize_game(&json!({"title_id":"PPSA12345","title_name":"Owner <game>","path":"/mnt/usb0/Game.ffpkg","source_type":"image","image_type":"ufs","source_available":true,"installed":true,"mounted":false,"size_bytes":123}));
